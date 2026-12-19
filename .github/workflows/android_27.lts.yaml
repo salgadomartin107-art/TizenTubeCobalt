@@ -29,6 +29,7 @@ jobs:
       nightly: ${{ github.event.inputs.nightly }}
     secrets:
       datadog_api_key: ${{ secrets.DD_API_KEY }}
+
   chromium_android-arm:
     uses: ./.github/workflows/main.yaml
     permissions:
@@ -39,6 +40,7 @@ jobs:
       nightly: ${{ github.event.inputs.nightly }}
     secrets:
       datadog_api_key: ${{ secrets.DD_API_KEY }}
+
   chromium_android-x86:
     uses: ./.github/workflows/main.yaml
     permissions:
@@ -49,6 +51,7 @@ jobs:
       nightly: ${{ github.event.inputs.nightly }}
     secrets:
       datadog_api_key: ${{ secrets.DD_API_KEY }}
+
   # Cobalt specific build configs
   android-arm64:
     uses: ./.github/workflows/main.yaml
@@ -60,6 +63,7 @@ jobs:
       nightly: ${{ github.event.inputs.nightly }}
     secrets:
       datadog_api_key: ${{ secrets.DD_API_KEY }}
+
   android-arm:
     uses: ./.github/workflows/main.yaml
     permissions:
@@ -70,23 +74,25 @@ jobs:
       nightly: ${{ github.event.inputs.nightly }}
     secrets:
       datadog_api_key: ${{ secrets.DD_API_KEY }}
+
   android-x86:
     uses: ./.github/workflows/main.yaml
     permissions:
       packages: write
       pull-requests: write
-      android-x86_64:
+    with:
+      platform: android-x86
+      nightly: ${{ github.event.inputs.nightly }}
+    secrets:
+      datadog_api_key: ${{ secrets.DD_API_KEY }}
+
+  android-x86_64:
     uses: ./.github/workflows/main.yaml
     permissions:
       packages: write
       pull-requests: write
     with:
       platform: android-x86_64
-      nightly: ${{ github.event.inputs.nightly }}
-    secrets:
-      datadog_api_key: ${{ secrets.DD_API_KEY }}
-    with:
-      platform: android-x86
       nightly: ${{ github.event.inputs.nightly }}
     secrets:
       datadog_api_key: ${{ secrets.DD_API_KEY }}
