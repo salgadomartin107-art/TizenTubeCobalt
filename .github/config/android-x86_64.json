@@ -1,0 +1,15 @@
+{
+  "docker_service": "linux",
+  "platforms": [
+    "android-x86_64"
+  ],
+  "targets": [
+    "cobalt:gn_all"
+  ],
+  "includes": [
+    {
+      "name": "x86_64",
+      "platform": "android-x86_64"
+    }
+  ]
+}
